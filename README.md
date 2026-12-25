@@ -14,7 +14,7 @@ Watch 1.2 MHz of spectrum at once. Click a peak to listen, or follow the waterfa
 
 1. Extract the ZIP and run **DW SDR Setup.exe**. The .NET runtime is included.
 2. Open **DW SDR**, check **Demo Band** and press **Start**. No radio is required for this step.
-3. Choose **FM 100** or type **100.100** in MHz, select **WFM** and press **Tune**. Click a different peak to hear the tone change.
+3. Type **100.100** in MHz, select **WFM** and press **Tune**. Click a different peak to hear the tone change.
 4. For live reception, press **Stop**, connect your receiver and antenna, clear **Demo Band** and press **Start**. Tune to a local station and check for **DONGLE LIVE**.
 
 ## What you can hear
