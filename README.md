@@ -1,50 +1,64 @@
-# DW SDR
+<p align="center">
+  <img src="screenshots/dw-sdr-icon.png" width="110" alt="DW SDR Icon" />
+</p>
 
-**A Windows receiver for RTL-SDR USB radios** · Windows 10 and 11 x64 · Receive only
+<h1 align="center">DW SDR 1.0.3</h1>
 
-[**Download DW SDR 1.4.15 for Windows (.zip)**](https://github.com/davew41-beep/dw-sdr/releases/download/v1.4.15/DW_SDR_Setup_1.4.15.zip) · [Release notes](https://github.com/davew41-beep/dw-sdr/releases/latest) · [USB setup](#usb-setup)
+<p align="center">
+  <strong>Self-contained Windows RTL-SDR receiver with built-in Video Gate (<code>.mp4</code>) &amp; Audio (<code>.wav</code>) recording — zero OBS, zero plugins, zero shared dependencies.</strong>
+</p>
 
-Watch 1.2 MHz of spectrum at once. Click a peak to listen, or follow the waterfall to see when a signal came on the air. **Snap** centers the receiver on a nearby signal.
+<p align="center">
+  <a href="https://github.com/davew41-beep/dw-sdr/releases/tag/v1.0.3"><strong>⬇ Download DW SDR 1.0.3 (Windows x64)</strong></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/UMDTda_BCFo"><strong>▶ Watch Demo on YouTube</strong></a> &nbsp;·&nbsp;
+  <a href="https://dwvoiceboard.com/apps.html"><strong>🌐 DW Pimp Shop</strong></a>
+</p>
 
-![DW SDR showing three signals around 100.100 MHz in wide FM](screenshots/fm.png)
+---
 
-*Broadcast FM at 100.100 MHz. All three screenshots use the built-in Demo Band with simulated signals.*
+## Screenshot
 
-## Try it in a minute
+<p align="center">
+  <img src="screenshots/dw-sdr-neon.png" alt="DW SDR 1.0.3 DW Neon UI with glowing waterfall, S-Meter, Live Audio Scope, Record Audio/Video buttons, and Mr. Pimp hologram" width="100%" />
+</p>
 
-1. Extract the ZIP and run **DW SDR Setup.exe**. The .NET runtime is included.
-2. Open **DW SDR**, check **Demo Band** and press **Start**. No radio is required for this step.
-3. Type **100.100** in MHz, select **WFM** and press **Tune**. Click a different peak to hear the tone change.
-4. For live reception, press **Stop**, connect your receiver and antenna, clear **Demo Band** and press **Start**. Tune to a local station and check for **DONGLE LIVE**.
+---
 
-## What you can hear
+## What's New in 1.0.3
 
-| Mode | Examples | Filter width in kHz |
-| --- | --- | --- |
-| WFM | Broadcast FM | 200 |
-| NFM | NOAA weather, marine VHF, analog amateur repeaters | 8, 12.5, 16 |
-| AM | Civil aviation, CB and shortwave broadcasts | 4, 6, 8, 10 |
-| USB / LSB | Amateur radio and single-sideband CB | 1.8, 2.4, 3.0 |
+- **Built-in Record Video (`.mp4`) &amp; Record Audio (`.wav`):**
+  - No OBS, no external recorder, no third-party plugins, no shared dependencies.
+  - `ffmpeg.exe` is embedded right inside the app and extracted to a private temp folder only while recording — automatically cleaned up on exit.
+  - **Save As dialog for both Audio &amp; Video** — always asks where to save your files.
+  - **YouTube &amp; Premiere ready `.mp4`** — H.264 `yuv420p` + 48 kHz AAC (`192 kbps`, `+faststart`), capturing **only the DW SDR window itself** with clean demodulated radio audio (silence zeros written while squelched so audio/video stay 100% synced).
+  - **Automatic hardware encoding** — uses **NVIDIA RTX NVENC (`h264_nvenc`, `CQ 20`, 30 fps)** when available, with automatic **`libx264`** (`CRF 20`) fallback on non-NVIDIA PCs.
+  - **Resolution pills:** **`Native`** · **`1080p`** · **`720p`** · **`4K`** with proportional fit and dark obsidian padding (zero stretching or cropping).
+- **DW Neon Default Theme + 6 Switchable Themes:** `DW Neon`, `Cyan`, `Amber`, `Emerald`, `Cobalt`, `Crimson`, and `Violet` (saved in `dwsdr_settings.json`).
+- **Rich Glowing Waterfall + 5 LUT Palettes:** `Neon`, `Turbo`, `Fire`, `Green`, and `Ice`.
+- **Spectrum Analyzer Polish:** golden Peak Hold ghost trace (**`HOLD`**), debounced floating peak callout tags (**`PINS`**), real dB grid labels, translucent passband curtain on both spectrum &amp; waterfall, and a quiet static channel strip for CB `C1..C40` &amp; VHF calling markers.
+- **Dedicated Right-Side Receiver Console:** backlit analog S-Meter (`S1–S9–+40 dB` with peak-hold dot), squelch slider, spacious **Live Audio Scope**, auto-scaling transport buttons, and zero clipping at any window size.
+- **Saved Bookmarks Strip:** quick favorite chips (`CB 19`, `CB 25`, `WX 162.55`, `2m Call`, `Marine 16`, `Air 121.5`) + **`+ Save`** (right-click any chip to remove).
+- **Permanent Mr. Pimp Neon Hologram:** tips his hat on strong signals (`S7+ / S9+`), bounces to live received audio, spins 360° on voice peaks, and does a full swagger jig while recording.
+- **32-Stage Auto Tune (`PEAK`):** receive-only SNR sweep across manual RF gain steps, tuner AGC, RTL digital AGC, and supported filter bandwidths.
+- **Built-in Demo Band:** test everything even with no dongle plugged in.
+- **Custom 7-size DW SDR icon** (`16–256 px` cyan-to-gold antenna &amp; RF spectrum wave).
 
-| CB channel 19 · 27.185 MHz AM | Weather radio · 162.550 MHz NFM |
-| --- | --- |
-| [![CB signal with a 6 kHz AM filter](screenshots/cb.png)](screenshots/cb.png) | [![Weather signal with a 12.5 kHz NFM filter](screenshots/weather.png)](screenshots/weather.png) |
+---
 
-Select either image for a full-size view. Actual reception depends on your antenna, tuner, location and local activity. Audio is mono. Version 1.4.15 does not record or decode digital traffic. The ADS-B preset tunes to 1090 MHz without decoding aircraft messages.
+## Supported Hardware &amp; Driver Notice
 
-## USB setup
+- **Built-in support:** All **RTL-SDR (`RTL2832U`)** USB dongles — RTL-SDR Blog V3 &amp; V4, NooElec NESDR SMArt / v5 / Mini 2+, and generic R820T / R820T2 / R828D / E4000 / FC0012 sticks — plus built-in **Demo Band** (no dongle required).
+- **Driver notice:** On Windows, install the standard **WinUSB** driver for your RTL-SDR dongle once using **Zadig** (same as SDR#, SDR++, HDSDR). Other SDR hardware (SDRplay, Airspy, HackRF, LimeSDR) uses separate manufacturer drivers/APIs — use caution and install only from the official manufacturer.
 
-Use an **RTL2832U-based RTL-SDR USB receiver** supported by the bundled RTL-SDR library and an antenna for the band you want to hear.
+---
 
-- **Included in DW SDR** — `rtlsdr.dll`, `libusb-1.0.dll` and `libwinpthread-1.dll`. No separate DLL download is needed.
-- **Windows USB driver** — If your dongle already works with WinUSB, leave it alone. If Windows sees it as a TV tuner, follow the [RTL-SDR Windows setup guide](https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/) to install WinUSB with [Zadig](https://zadig.akeo.ie/). Verify the receiver’s USB ID and select its **Interface 0** before replacing a driver. Leave unrelated devices alone.
-- **Tuning range** — The normal dial covers 24–1700 MHz. Entering a frequency below 24 MHz selects **HF Direct**. Its 0.5–30 MHz range requires Q-branch direct sampling hardware such as the RTL-SDR Blog V3. Check your model before relying on HF Direct. Dial limits do not guarantee reception across the full range.
+## Install
 
-If the display says **DEMO**, you’re hearing the simulator. If the dongle opens but shows **no data**, close other SDR software, check the USB connection and verify the driver.
+1. Download **`DW-SDR-1.0.3-Official-win-x64.zip`** from the [Releases](https://github.com/davew41-beep/dw-sdr/releases/tag/v1.0.3) page.
+2. Extract and run **`DW SDR Setup 1.0.3.exe`**.
 
-## Tuning tips
+*Binary release only — self-contained Windows x64 installer. No source code is published here.*
 
-- **Move around the band** — Drag the large digits vertically or roll the wheel over them. Hold Shift while scrolling for 10 kHz steps.
-- **Fine tune** — Use the left and right arrow keys for 1 kHz steps. Hold a key to speed up.
-- **Adjust reception** — Start with automatic RF gain. Use manual gain for strong local signals and PPM correction for a consistent frequency offset.
+---
 
+Made by **Dave White (W3VAD)** · [dwvoiceboard.com/apps.html](https://dwvoiceboard.com/apps.html)
