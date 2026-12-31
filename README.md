@@ -1,4 +1,16 @@
 <p align="center">
+
+## What's New in v1.0.6
+- **Clean 2-Column Hardware Faceplate** — zero 3-sided clutter, one slim top bar, and a single unified Receiver Control panel on the right.
+- **Quick CB Buttons** — dedicated **CB 6** (27.025 AM), **CB 19** (27.185 AM), **CB 25** (27.245 AM), and **CB 38L** (27.385 LSB) presets with active neon highlight.
+- **Clearer Labels** — renamed EXT APP → **EXT AUDIO** and added **(R-click del)** hint on Bookmarks.
+- **Donation Splash Screen** — matching Mr. Pimp / @Davew41 Venmo splash screen on launch.
+- **Auto-Update** — silent startup check + manual **F9** check against GitHub Releases.
+
+![DW SDR v1.0.6 Clean 2-Column Faceplate](screenshots/main-1.0.6.png)
+
+![DW SDR v1.0.6 Donation Splash Screen](screenshots/splash-1.0.6.png)
+
   <img src="screenshots/dw-sdr-icon.png" width="110" alt="DW SDR Icon" />
 </p>
 
